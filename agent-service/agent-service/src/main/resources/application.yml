@@ -1,0 +1,95 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: agent-service
+  servlet:
+    multipart:
+      max-file-size: 40MB
+      max-request-size: 40MB
+  datasource:
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/agent}
+    username: ${DB_USERNAME:agent}
+    password: ${DB_PASSWORD:agent}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        default_schema: agent
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.xml
+    default-schema: agent
+    # Служебные таблицы Liquibase лежат в public: схема agent создаётся первым же набором изменений.
+    liquibase-schema: public
+  cloud:
+    function:
+      definition: stepCommandConsumer
+    stream:
+      bindings:
+        stepCommandConsumer-in-0:
+          destination: ${cpri.agent-service.event.step-commands}
+          group: agent-service
+          consumer:
+            concurrency: ${STEP_CONSUMER_CONCURRENCY:1}
+        stepCommands-out-0:
+          destination: ${cpri.agent-service.event.step-commands}
+      kafka:
+        binder:
+          brokers: ${KAFKA_BROKERS:localhost:9092}
+        bindings:
+          stepCommands-out-0:
+            producer:
+              # Ключ — sessionId: шаги одной сессии попадают в одну партицию и идут строго по порядку.
+              messageKeyExpression: headers['kafka_messageKey']
+
+# Топики описаны здесь, как в stack.md (cpri.agent-service.event.*).
+cpri:
+  agent-service:
+    event:
+      step-commands: ${STEP_COMMANDS_TOPIC:agent-step-commands}
+
+agent:
+  engine:
+    max-attempts: ${STEP_MAX_ATTEMPTS:3}
+    retry-delay: ${STEP_RETRY_DELAY:2s}
+    stuck-after: ${STEP_STUCK_AFTER:10m}
+    # Как часто искать зависшие сообщения, мс.
+    sweep-interval-ms: ${STEP_SWEEP_INTERVAL_MS:60000}
+
+inspections-service:
+  url: ${INSPECTIONS_SERVICE_URL:http://localhost:8081}
+
+project-service:
+  url: ${PROJECT_SERVICE_URL:http://localhost:8082}
+
+gigachat:
+  auth-url: ${GIGACHAT_AUTH_URL:https://ngw.devices.sberbank.ru:9443}
+  api-url: ${GIGACHAT_API_URL:https://gigachat.devices.sberbank.ru/api/v1}
+  authorization-key: ${GIGACHAT_AUTHORIZATION_KEY:}
+  scope: ${GIGACHAT_SCOPE:GIGACHAT_API_PERS}
+  model: ${GIGACHAT_MODEL:GigaChat-2-Max}
+  audio-model: ${GIGACHAT_AUDIO_MODEL:GigaChat-2-Max}
+  matching-model: ${GIGACHAT_MATCHING_MODEL:GigaChat-2-Max}
+  ssl:
+    trust-store: ${GIGACHAT_TRUSTSTORE_PATH:}
+    trust-store-password: ${GIGACHAT_TRUSTSTORE_PASSWORD:}
+
+cors:
+  origin: ${CORS_ORIGIN:*}
+
+springdoc:
+  swagger-ui:
+    path: /swagger
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    ru.sbrf.cpri.agent: INFO

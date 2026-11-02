@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    # QUERY_CACHE_SIZE=0: кэш результатов H2 отдаёт прежний результат повторного запроса, если его выполнили до коммита другой транзакции,
+    # и тест опроса статуса видел бы RUNNING у уже завершённого сообщения (в Postgres такого кэша нет).
+    url: jdbc:h2:mem:agent;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;QUERY_CACHE_SIZE=0;INIT=CREATE SCHEMA IF NOT EXISTS agent
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 5000
+  cloud:
+    stream:
+      default-binder: integration
+
+agent:
+  engine:
+    max-attempts: 3
+    retry-delay: 20ms
+    stuck-after: 10m
+    sweep-interval-ms: 3600000
+
+cpri:
+  agent-service:
+    event:
+      step-commands: agent-step-commands-test

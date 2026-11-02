@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-schema" author="agent-service">
+        <sql>CREATE SCHEMA IF NOT EXISTS agent</sql>
+    </changeSet>
+
+    <changeSet id="001-sessions" author="agent-service">
+        <createTable schemaName="agent" tableName="sessions">
+            <column name="id" type="uuid"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="timestamp with time zone"><constraints nullable="false"/></column>
+            <column name="updated_at" type="timestamp with time zone"/>
+            <column name="created_by" type="varchar(255)"/>
+            <column name="updated_by" type="varchar(255)"/>
+            <column name="user_id" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="task_id" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="stage" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="stage_state" type="varchar(32)"><constraints nullable="false"/></column>
+            <column name="active_message_id" type="uuid"/>
+            <column name="version" type="bigint"/>
+        </createTable>
+        <createIndex schemaName="agent" tableName="sessions" indexName="ix_sessions_user"><column name="user_id"/></createIndex>
+    </changeSet>
+
+    <changeSet id="001-messages" author="agent-service">
+        <createTable schemaName="agent" tableName="messages">
+            <column name="id" type="uuid"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="timestamp with time zone"><constraints nullable="false"/></column>
+            <column name="updated_at" type="timestamp with time zone"/>
+            <column name="created_by" type="varchar(255)"/>
+            <column name="updated_by" type="varchar(255)"/>
+            <column name="session_id" type="uuid"><constraints nullable="false" foreignKeyName="fk_messages_session" references="agent.sessions(id)"/></column>
+            <column name="role" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="text" type="text"/>
+            <column name="status" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="intent" type="varchar(32)"/>
+            <column name="flow" type="varchar(32)"/>
+            <column name="plan" type="text"/>
+            <column name="loop_index" type="int"/>
+            <column name="result" type="text"/>
+            <column name="error_code" type="varchar(32)"/>
+            <column name="error_text" type="text"/>
+            <column name="finished_at" type="timestamp with time zone"/>
+        </createTable>
+        <createIndex schemaName="agent" tableName="messages" indexName="ix_messages_session"><column name="session_id"/></createIndex>
+    </changeSet>
+
+    <changeSet id="001-step_results" author="agent-service">
+        <createTable schemaName="agent" tableName="step_results">
+            <column name="id" type="uuid"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="timestamp with time zone"><constraints nullable="false"/></column>
+            <column name="updated_at" type="timestamp with time zone"/>
+            <column name="created_by" type="varchar(255)"/>
+            <column name="updated_by" type="varchar(255)"/>
+            <column name="message_id" type="uuid"><constraints nullable="false" foreignKeyName="fk_step_results_message" references="agent.messages(id)"/></column>
+            <column name="seq" type="int"><constraints nullable="false"/></column>
+            <column name="step_index" type="int"><constraints nullable="false"/></column>
+            <column name="item_index" type="int"><constraints nullable="false"/></column>
+            <column name="step_name" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="outcome_kind" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="negative_kind" type="varchar(128)"/>
+            <column name="attempt" type="int"><constraints nullable="false"/></column>
+            <column name="result" type="text"/>
+            <column name="started_at" type="timestamp with time zone"/>
+            <column name="finished_at" type="timestamp with time zone"/>
+        </createTable>
+        <addUniqueConstraint schemaName="agent" tableName="step_results" columnNames="message_id, step_index, item_index" constraintName="uq_step_results_key"/>
+    </changeSet>
+
+    <changeSet id="001-message_items" author="agent-service">
+        <createTable schemaName="agent" tableName="message_items">
+            <column name="id" type="uuid"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="timestamp with time zone"><constraints nullable="false"/></column>
+            <column name="updated_at" type="timestamp with time zone"/>
+            <column name="created_by" type="varchar(255)"/>
+            <column name="updated_by" type="varchar(255)"/>
+            <column name="message_id" type="uuid"><constraints nullable="false" foreignKeyName="fk_message_items_message" references="agent.messages(id)"/></column>
+            <column name="item_index" type="int"><constraints nullable="false"/></column>
+            <column name="kind" type="varchar(64)"><constraints nullable="false"/></column>
+            <column name="payload" type="text"/>
+            <column name="status" type="varchar(32)"><constraints nullable="false"/></column>
+            <column name="clarification_attempts" type="int" defaultValueNumeric="0"><constraints nullable="false"/></column>
+        </createTable>
+        <addUniqueConstraint schemaName="agent" tableName="message_items" columnNames="message_id, item_index" constraintName="uq_message_items_key"/>
+    </changeSet>
+
+    <changeSet id="001-session_state" author="agent-service">
+        <createTable schemaName="agent" tableName="session_state">
+            <column name="id" type="uuid"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="created_at" type="timestamp with time zone"><constraints nullable="false"/></column>
+            <column name="updated_at" type="timestamp with time zone"/>
+            <column name="created_by" type="varchar(255)"/>
+            <column name="updated_by" type="varchar(255)"/>
+            <column name="session_id" type="uuid"><constraints nullable="false" unique="true" foreignKeyName="fk_session_state_session" references="agent.sessions(id)"/></column>
+            <column name="data" type="text"/>
+            <column name="pending_question" type="text"/>
+            <column name="suspended_loop" type="text"/>
+            <column name="flags" type="text"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

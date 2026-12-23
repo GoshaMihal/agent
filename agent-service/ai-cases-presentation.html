@@ -166,7 +166,7 @@ code, .code-inline { font-family: var(--mono); font-size: .9em; padding: .08em .
 .win-bar span { margin-left: 10px; }
 
 .chat.stack { gap: 0; }
-.m { display: flex; width: 100%; }
+.m { display: flex; width: 100%; flex-shrink: 0; }
 .m.u { justify-content: flex-end; }
 .m[data-ph] { opacity: 0; max-height: 0; margin-top: 0; overflow: hidden; transform: none;
   transition: opacity .45s var(--ease), max-height .7s var(--ease), margin-top .45s var(--ease); }
@@ -174,10 +174,13 @@ code, .code-inline { font-family: var(--mono); font-size: .9em; padding: .08em .
 .m.ph-on .msg { animation: msgIn .55s var(--ease) both; }
 @keyframes msgIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
 
-.chatcard { display: flex; flex-direction: column; overflow: hidden; }
-.chatcard .ch { display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-bottom: 1px solid var(--line); font: 700 24px var(--font-display); }
+.chatcard { display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+.chatcard .ch { display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-bottom: 1px solid var(--line); font: 700 24px var(--font-display); flex: none; }
 .chatcard .ch .chip { margin-left: auto; font-size: 17px; padding: 6px 14px; }
-.chatcard .chat { flex: 1; padding: 6px 24px 20px; overflow: hidden; }
+.chatcard .chat { flex: 1; min-height: 0; padding: 6px 24px 24px; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.chatcard .chat::-webkit-scrollbar, .rp-chat .chat::-webkit-scrollbar, .eval-card::-webkit-scrollbar { width: 6px; }
+.chatcard .chat::-webkit-scrollbar-track, .rp-chat .chat::-webkit-scrollbar-track, .eval-card::-webkit-scrollbar-track { background: transparent; }
+.chatcard .chat::-webkit-scrollbar-thumb, .rp-chat .chat::-webkit-scrollbar-thumb, .eval-card::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 999px; }
 .chatcard .msg { font-size: 21px; padding: 12px 18px; line-height: 1.38; }
 .chatcard .msg b { font-weight: 700; }
 
@@ -325,7 +328,7 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .mc-done h3 { font-size: 26px; }
 .mc-done p { font-size: 19px; color: var(--ink2); margin-top: 4px; line-height: 1.35; }
 .mc-done .tag { margin-left: auto; flex: none; }
-.map-new { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; flex: 1; min-height: 0; }
+.map-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; min-height: 0; }
 .mc-card { position: relative; padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; --acc: var(--cyan); }
 .mc-card.g { --acc: var(--green); } .mc-card.a { --acc: var(--amber); } .mc-card.v { --acc: var(--violet); } .mc-card.r { --acc: var(--red); }
 .mc-card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--acc); box-shadow: 0 0 18px var(--acc); }
@@ -338,7 +341,7 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .mc-card.span2 .mc-body { display: flex; flex-direction: column; gap: 8px; flex: 1; }
 
 /* 03. Кейс 1 из референса (стр. 14 — Обследование) */
-.ins { display: grid; grid-template-columns: 960px 1fr; gap: 32px; height: 100%; }
+.ins { display: grid; grid-template-columns: 960px 1fr; grid-template-rows: minmax(0, 1fr); gap: 32px; height: 100%; }
 .panelcard { display: flex; flex-direction: column; padding: 26px 30px 24px; gap: 14px; position: relative; }
 .ph-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .ph-sub { display: flex; align-items: baseline; gap: 14px; font-size: 22px; color: var(--ink2); }
@@ -346,8 +349,8 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .ph-cnt { font: 800 34px var(--font-display); color: var(--green-ink); font-variant-numeric: tabular-nums; }
 .pbar { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
 .pbar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--green), var(--cyan)); width: 46.7%; transition: width .9s var(--ease); }
-.s-ins[data-phase="3"] .pbar i, .s-ins[data-phase="4"] .pbar i, .s-ins[data-phase="5"] .pbar i { width: 48.6%; }
-.s-ins[data-phase="6"] .pbar i, .s-ins[data-phase="7"] .pbar i { width: 49.5%; }
+.s-ins[data-phase="3"] .pbar i, .s-ins[data-phase="4"] .pbar i, .s-ins[data-phase="5"] .pbar i { width: 50.5%; }
+.s-ins[data-phase="6"] .pbar i, .s-ins[data-phase="7"] .pbar i { width: 51.4%; }
 .grp { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 12px 16px; border-radius: 16px; border: 1px solid transparent; transition: background .5s, border-color .5s; }
 .grp.cur { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 50%, transparent); }
 .grp .gn { font-size: 22px; font-weight: 600; }
@@ -362,7 +365,7 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .rp > .card { min-height: 0; }
 .rp-chat { display: flex; flex-direction: column; overflow: hidden; }
 .rp-chat .ch { display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-bottom: 1px solid var(--line); font: 700 25px var(--font-display); }
-.rp-chat .chat { flex: 1; padding: 6px 26px 20px; overflow: hidden; }
+.rp-chat .chat { flex: 1; min-height: 0; padding: 6px 26px 24px; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
 .rp-chat .msg { font-size: 21px; padding: 12px 18px; line-height: 1.38; }
 .rp-chat .msg.agent.wide { padding: 14px 18px; }
 .rp-chat .msg-h { font-weight: 700; font-size: 22px; margin-bottom: 4px; }
@@ -379,7 +382,7 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .rrow.c .ico { color: var(--cyan-ink); } .rrow.v .ico { color: var(--violet-ink); }
 
 /* 05. Сценарий 1 — Фото/видео обследование */
-.sc1 { display: grid; grid-template-columns: 740px 1fr; gap: 30px; height: 100%; }
+.sc1 { display: grid; grid-template-columns: 740px 1fr; grid-template-rows: minmax(0, 1fr); gap: 30px; height: 100%; }
 .vis-board { padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
 .vis-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .vis-hdr h3 { font-size: 28px; }
@@ -468,7 +471,7 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .stop-ban .sbh { display: flex; align-items: center; gap: 14px; font: 700 24px var(--font-display); color: var(--red-ink); }
 
 /* 08. Сценарий 4 — Загрузка документов на этапах */
-.sc4 { display: grid; grid-template-columns: 820px 1fr; gap: 30px; height: 100%; }
+.sc4 { display: grid; grid-template-columns: 820px 1fr; grid-template-rows: minmax(0, 1fr); gap: 30px; height: 100%; }
 .rm-card { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 .rm-stage { padding: 16px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: border-color .4s, background .4s; }
 .rm-stage.active { border-color: color-mix(in srgb, var(--cyan) 50%, transparent); background: color-mix(in srgb, var(--cyan) 7%, var(--card)); }
@@ -537,21 +540,21 @@ body.qa *, body.qa *::before, body.qa *::after { animation-duration: 0s !importa
 .risk-i .cite { display: inline-block; margin-top: 4px; font: 600 16px var(--mono); color: var(--ink2); }
 .brief-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 
-/* 11. Сценарий 7 — Сбор статусов по проектам */
-.sc7 { display: grid; grid-template-columns: 840px 1fr; gap: 30px; height: 100%; }
-.status-card { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
-.st-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.st-top h3 { font-size: 27px; }
-.st-field { padding: 13px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; transition: border-color .4s, background .4s; }
-.st-field.hl-a { border-color: color-mix(in srgb, var(--amber) 45%, transparent); background: var(--amber-soft); }
-.st-field.hl-g { border-color: color-mix(in srgb, var(--green) 45%, transparent); background: var(--green-soft); }
-.st-field small { font: 700 15px var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
-.st-field .val { font-size: 21px; line-height: 1.35; color: var(--ink); }
-.st-prog { display: flex; align-items: center; gap: 14px; }
-.st-prog .bar { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
-.st-prog .bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--green), var(--cyan)); transition: width .9s var(--ease); }
-.st-prog .bar i.on { width: 85%; }
-.st-prog b { font: 800 24px var(--font-display); color: var(--green-ink); }
+/* 11. Сценарий 6 — Анализ статусов по проектам (AI-оценка + рекомендации) */
+.sc67 { display: grid; grid-template-columns: 760px 1fr; grid-template-rows: minmax(0, 1fr); gap: 28px; height: 100%; }
+.sc67 > .card { min-height: 0; }
+.eval-card { padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+.eval-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.eval-top h3 { font-size: 26px; }
+.score-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 16px; background: var(--red-soft); border: 1.5px solid color-mix(in srgb, var(--red) 50%, transparent); font: 800 22px var(--font-display); color: var(--red-ink); white-space: nowrap; }
+.score-pill small { font: 600 15px var(--font-text); text-transform: uppercase; letter-spacing: .05em; color: var(--ink2); }
+.rec-list { display: flex; flex-direction: column; gap: 10px; }
+.rec-i { display: flex; align-items: flex-start; gap: 14px; padding: 13px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 19px; line-height: 1.34; transition: border-color .4s, background .4s; }
+.rec-i.hi { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 42%, transparent); }
+.rec-i.med { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 42%, transparent); }
+.rec-i.ok { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 42%, transparent); font-weight: 400; color: var(--ink); }
+.rec-i b { color: var(--ink); display: block; margin-bottom: 2px; font-size: 20px; }
+.rec-i .tag { margin-left: auto; flex: none; align-self: flex-start; }
 
 /* 12. Итоги */
 .sum-wrap { display: flex; flex-direction: column; gap: 24px; height: 100%; }
@@ -640,7 +643,7 @@ html.mob .slide { counter-increment: sl; zoom: var(--mz); position: relative; in
   opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: none; overflow-x: clip; }
 html.mob .slide::before { content: ""; position: absolute; left: 26px; right: 26px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line2) 18%, var(--line2) 82%, transparent); }
 html.mob .slide:first-of-type::before { display: none; }
-html.mob .slide::after { content: counter(sl, decimal-leading-zero) " / 12"; position: absolute; right: 26px; top: 20px; font: 600 18px var(--mono); color: var(--ink3); }
+html.mob .slide::after { content: counter(sl, decimal-leading-zero) " / 11"; position: absolute; right: 26px; top: 20px; font: 600 18px var(--mono); color: var(--ink3); }
 html.mob .slide:not(.vis), html.mob .slide:not(.vis) *, html.mob .slide:not(.vis) *::before, html.mob .slide:not(.vis) *::after { animation-play-state: paused !important; }
 
 html.mob .hdr { margin-bottom: 24px; }
@@ -662,7 +665,7 @@ html.mob .s-title .win { height: auto; }
 
 html.mob .map-done, html.mob .map-new, html.mob .ins, html.mob .rp,
 html.mob .sc1, html.mob .sc2, html.mob .sc3, html.mob .sc4, html.mob .sc5,
-html.mob .sc6, html.mob .sc7, html.mob .sum-cols, html.mob .kpi-row,
+html.mob .sc6, html.mob .sc67, html.mob .sum-cols, html.mob .kpi-row,
 html.mob .chk-strip, html.mob .photo-grid { grid-template-columns: 1fr; height: auto; gap: 18px; }
 html.mob .mc-card.span2 { grid-column: auto; flex-direction: column; align-items: flex-start; }
 html.mob .pframe { min-height: 220px; }
@@ -756,7 +759,7 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
 
 <header class="mbar" id="mbar">
   <div class="brand"><i></i><span id="m-brand">СТОРИ · 2027</span></div>
-  <span class="cnt" id="m-cnt">1 / 12</span>
+  <span class="cnt" id="m-cnt">1 / 11</span>
   <button id="m-menu" type="button" aria-label="Все слайды"><svg class="ico"><use href="#i-menu"/></svg></button>
   <button id="m-notes" type="button" aria-label="Пояснения к слайдам" aria-pressed="false"><svg class="ico"><use href="#i-note"/></svg></button>
   <i class="prog"></i>
@@ -942,12 +945,12 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
   <div class="notes">Раньше планировалась схема «диспетчер плюс отдельный ai-сервис на каждый микросервис»: логика сессий, очереди и движка дублировалась. Теперь один agent-service: задачи доменов — модули внутри него. Фронт видит один набор эндпоинтов. Сообщение принимает API, шаги идут через Kafka с ключом sessionId, состояние и результаты шагов лежат в Postgres, модель только понимает текст, а запросы в основные сервисы делают модули задач.</div>
 </section>
 
-<!-- ═════════════════════ СЛАЙД 3: КАРТА 9 СЦЕНАРИЕВ ═════════════════════ -->
-<section class="slide" data-title="Карта сценариев: 2 реализовано + 7 новых" data-section="0">
+<!-- ═════════════════════ СЛАЙД 3: КАРТА 8 СЦЕНАРИЕВ ═════════════════════ -->
+<section class="slide" data-title="Карта сценариев: 2 реализовано + 6 новых" data-section="0">
   <div class="hdr">
     <span class="pill rise"><span class="dot"></span><b>План</b> Карта сценариев</span>
-    <h2 class="title rise" style="--i:1">Девять <em>сценариев</em></h2>
-    <p class="lead rise" style="--i:2">База из двух работающих кейсов и семь новых сценариев, закрывающих весь цикл работы с объектом и подрядчиком.</p>
+    <h2 class="title rise" style="--i:1">Восемь <em>сценариев</em></h2>
+    <p class="lead rise" style="--i:2">База из двух работающих кейсов и шесть новых сценариев, закрывающих весь цикл работы с объектом и подрядчиком.</p>
   </div>
   <div class="content map-wrap">
     <div>
@@ -960,13 +963,13 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
         </div>
         <div class="card mc-done pop" style="--i:4">
           <div class="ib sm"><svg class="ico"><use href="#i-table"/></svg></div>
-          <div><h3>Статус по просроченным проектам</h3><p>Быстрый поиск просроченных проектов по запросу пользователя</p></div>
+          <div><h3>Справка по проектам</h3><p>Быстрый поиск и справка по проектам по запросу пользователя</p></div>
           <span class="tag g">реализовано</span>
         </div>
       </div>
     </div>
     <div class="col grow" style="min-height:0">
-      <div class="map-lbl rise" style="--i:4"><b>Новые сценарии</b> · 7 направлений</div>
+      <div class="map-lbl rise" style="--i:4"><b>Новые сценарии</b> · 6 направлений</div>
       <div class="map-new">
         <div class="card mc-card pop" style="--i:5">
           <div class="top"><span class="num">01</span><span class="tag c">фото</span></div>
@@ -993,26 +996,18 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
           <h3>Факт СМР + приёмка</h3>
           <p>Сверка объёмов и качества по фото/видео и исполнительной документации.</p>
         </div>
-        <div class="card mc-card a pop" style="--i:10">
-          <div class="top"><span class="num">06</span><span class="tag a">документы</span></div>
-          <h3>Резюме на согласовании</h3>
-          <p>Краткая выжимка и ключевые риски по пакету для согласующего.</p>
-        </div>
-        <div class="card mc-card g span2 pop" style="--i:11">
-          <div class="ib"><svg class="ico"><use href="#i-flag"/></svg></div>
-          <div class="mc-body">
-            <div class="top"><span class="num">07</span><span class="tag g">диалог · голос + текст</span></div>
-            <h3>Сбор статусов по проектам</h3>
-            <p>Живой опрос ответственного и превращение диалога в детальный, понятный и структурированный статус с рисками и сроками.</p>
-          </div>
+        <div class="card mc-card g pop" style="--i:10">
+          <div class="top"><span class="num">06</span><span class="tag g">AI-оценка · диалог + док</span></div>
+          <h3>Анализ статусов по проектам</h3>
+          <p>AI-оценка проекта, ключевые риски по документам и рекомендации, что делать с проектами.</p>
         </div>
       </div>
     </div>
   </div>
-  <div class="notes">На одном экране собраны все 9 сценариев: сверху — два уже реализованных кейса из Концепции 2.0, снизу — семь новых сценариев, сгруппированных по типу входных данных: фото и видео, аудио, документы, их сочетание и диалоговый сбор статусов.</div>
+  <div class="notes">На одном экране собраны все 8 сценариев: сверху — два уже реализованных кейса (выездное обследование и справка по проектам), снизу — шесть новых сценариев, сгруппированных по типу входных данных и задачам: фото/видео, аудио, документы, приёмка СМР и AI-анализ статусов с рекомендациями.</div>
 </section>
 
-<!-- ═════════════════════ СЛАЙД 3: КЕЙС 1 ИЗ РЕФЕРЕНСА (СТР. 14) ═════════════════════ -->
+<!-- ═════════════════════ СЛАЙД 4: КЕЙС 1 — ОБСЛЕДОВАНИЕ ГОЛОСОМ И ТЕКСТОМ ═════════════════════ -->
 <section class="slide s-ins" data-title="Реализовано: обследование голосом и текстом" data-section="1" data-phases="7" data-phase-ms="1600" data-hold="4800">
   <div class="hdr">
     <div class="row between center">
@@ -1026,10 +1021,11 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
     <div class="card chatcard from-l" style="--i:3">
       <div class="ch"><svg class="ico"><use href="#i-chat"/></svg>ИИ ассистент<span class="chip c"><svg class="ico"><use href="#i-mic"/></svg>голос → текст</span></div>
       <div class="chat stack">
-        <div class="m u" data-ph="1"><div class="msg user">Субъект — Самарская область, демонтаж покрытия нужен, новое покрытие бетонное</div></div>
+        <div class="m u" data-ph="1"><div class="msg user">Проект ДО №8592/014, адрес: г. Самара, ул. Ленина 5, субъект — Самарская область, площадь кровли 640 м², демонтаж покрытия нужен, новое покрытие бетонное</div></div>
         <div class="m a" data-ph="2-2"><div class="msg agent typing"><i></i><i></i><i></i></div></div>
         <div class="m a" data-ph="3"><div class="msg agent">Записал:
-— Субъект РФ: Самарская область
+— Объект / проект: ДО №8592/014 (г. Самара, ул. Ленина 5)
+— Субъект РФ: Самарская область · Площадь кровли: 640 м²
 — Требуется демонтаж кровельного покрытия: Да
 Значение «бетонное» не подходит для вопроса «Укажите тип нового кровельного покрытия» (группа «Ремонтные работы»). Выберите один из вариантов: ПВХ-мембрана; ТПО-мембрана; Наплавляемый рулонный материал; Металлочерепица; Профнастил.</div></div>
         <div class="m u" data-ph="4"><div class="msg user">ТПО-мембрана</div></div>
@@ -1040,27 +1036,27 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
     </div>
     <div class="card panelcard from-r" style="--i:3">
       <div class="ph-h"><h3>Кровля</h3><span class="chip g"><svg class="ico"><use href="#i-panel"/></svg>панель рядом с чатом</span></div>
-      <div class="ph-sub"><span class="ph-cnt"><span class="sw"><span data-phs="0-2">49</span><span data-phs="3-5">51</span><span data-phs="6-">52</span></span> / 105</span><span>вопросов заполнено</span></div>
+      <div class="ph-sub"><span class="ph-cnt"><span class="sw"><span data-phs="0-2">49</span><span data-phs="3-5">53</span><span data-phs="6-">54</span></span> / 105</span><span>вопросов заполнено</span></div>
       <div class="pbar"><i></i></div>
-      <div class="grp" data-cur="3"><span class="gn">Информация об объекте</span><span class="gc"><span class="sw"><span data-phs="0-2">11</span><span data-phs="3-">12</span></span> / 16</span><div class="gbar"><i style="--w0:68.75%;--w1:75%" data-phs="3-"></i></div></div>
+      <div class="grp" data-cur="3"><span class="gn">Информация об объекте</span><span class="gc"><span class="sw"><span data-phs="0-2">11</span><span data-phs="3-">14</span></span> / 16</span><div class="gbar"><i style="--w0:68.75%;--w1:87.5%" data-phs="3-"></i></div></div>
       <div class="grp"><span class="gn">Обследование конструкций</span><span class="gc">18 / 30</span><div class="gbar"><i style="--w0:60%;--w1:60%"></i></div></div>
       <div class="grp" data-cur="3"><span class="gn">Демонтажные работы</span><span class="gc"><span class="sw"><span data-phs="0-2">7</span><span data-phs="3-">8</span></span> / 21</span><div class="gbar"><i style="--w0:33.3%;--w1:38.1%" data-phs="3-"></i></div></div>
       <div class="grp" data-cur="6"><span class="gn">Ремонтные работы</span><span class="gc"><span class="sw"><span data-phs="0-5">9</span><span data-phs="6-">10</span></span> / 26</span><div class="gbar"><i style="--w0:34.6%;--w1:38.5%" data-phs="6-"></i></div></div>
       <div class="grp"><span class="gn">Оборудование на кровле</span><span class="gc">4 / 12</span><div class="gbar"><i style="--w0:33.3%;--w1:33.3%"></i></div></div>
     </div>
   </div>
-  <div class="notes">Реальный сценарий «Кровля»: 105 вопросов в пяти группах. Пользователь диктует несколько значений одной фразой. Агент делит её на части «вопрос + значение», для каждой находит вопрос в группе, приводит значение к формату вопроса и заполняет дефектную ведомость. Значение «бетонное» не подошло, поэтому агент сразу показывает, что уже записал, и уточняет с вариантами. Справа панель прогресса обновляется по ходу диалога.</div>
+  <div class="notes">Реальный сценарий «Кровля»: 105 вопросов в пяти группах. Пользователь одной фразой диктует сведения об объекте и проекте (номер ДО, адрес, субъект, площадь кровли) и параметры работ. Агент делит сообщение на части «вопрос + значение», заполняет дефектную ведомость и уточняет неподходящее значение с вариантами. Справа панель прогресса обновляется по ходу диалога.</div>
 </section>
 
-<!-- ═════════════════════ СЛАЙД 4: КЕЙС 2 — СТАТУС ПО ПРОСРОЧЕННЫМ ПРОЕКТАМ ═════════════════════ -->
-<section class="slide" data-title="Реализовано: статус по просроченным проектам" data-section="1" data-phases="6" data-phase-ms="1650" data-hold="5000">
+<!-- ═════════════════════ СЛАЙД 5: КЕЙС 2 — СПРАВКА ПО ПРОЕКТАМ ═════════════════════ -->
+<section class="slide" data-title="Реализовано: справка по проектам" data-section="1" data-phases="6" data-phase-ms="1650" data-hold="5000">
   <div class="hdr">
     <div class="row between center">
       <span class="pill rise"><span class="dot"></span><b>01</b> Уже реализовано</span>
       <span class="chip g rise" style="--i:1"><svg class="ico"><use href="#i-check"/></svg>Работающий кейс</span>
     </div>
-    <h2 class="title rise" style="--i:1">Кейс 2. Статус по <em>просроченным проектам</em></h2>
-    <p class="lead rise" style="--i:2">Агент принимает произвольную информацию о проекте, сам определяет тип сущности и находит просроченные проекты в большой базе данных.</p>
+    <h2 class="title rise" style="--i:1">Кейс 2. <em>Справка по проектам</em></h2>
+    <p class="lead rise" style="--i:2">Агент принимает произвольную информацию о проекте, сам определяет тип сущности и формирует справку по проектам из большой базы данных.</p>
   </div>
   <div class="content rp">
     <div class="card rp-chat from-l" style="--i:3">
@@ -1069,36 +1065,36 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
         <div class="m u" data-ph="1"><div class="msg user">Что там по Питеру?</div></div>
         <div class="m a" data-ph="2-2"><div class="msg agent typing"><i></i><i></i><i></i></div></div>
         <div class="m a" data-ph="3"><div class="msg agent wide">
-          <div class="msg-h">Просроченные проекты · г. Санкт-Петербург</div>
-          <div class="meta">Распознано: Город = Санкт-Петербург · Проверено 482 проекта в базе</div>
+          <div class="msg-h">Справка по проектам · г. Санкт-Петербург</div>
+          <div class="meta">Распознано: Город = Санкт-Петербург · Всего: 482 · В работе: 283 · Сдано: 196 · Риск: 3</div>
           <table class="rep sm md">
-            <tr><th>Проект / Объект</th><th>Этап</th><th>План</th><th>Просрочка</th></tr>
-            <tr><td>ДО №9055/012 · Невский пр., 48</td><td>СМР (кровля)</td><td>04.09</td><td><span class="bad">+12 дн.</span></td></tr>
-            <tr><td>ДО №9055/037 · Московский пр., 114</td><td>Поставка</td><td>10.09</td><td><span class="bad">+6 дн.</span></td></tr>
-            <tr><td>КИЦ «Северный» · пр. Энгельса, 27</td><td>Приёмка ИД</td><td>14.09</td><td><span class="warn">+2 дн.</span></td></tr>
+            <tr><th>Проект / Объект</th><th>Этап</th><th>План</th><th>Статус</th></tr>
+            <tr><td>ДО №9055/012 · Невский пр., 48</td><td>СМР (кровля)</td><td>04.09</td><td><span class="bad">просрочен +12 дн.</span></td></tr>
+            <tr><td>ДО №9055/037 · Московский пр., 114</td><td>Поставка</td><td>10.09</td><td><span class="bad">просрочен +6 дн.</span></td></tr>
+            <tr><td>ДО №9055/044 · Лиговский пр., 73</td><td>Отделка</td><td>28.09</td><td><span class="ok">в срок · 80%</span></td></tr>
           </table>
-          <div class="legend">Найдено <span class="bad">3 просроченных</span> проекта из 482 по городу.</div>
+          <div class="legend">Справка по г. Санкт-Петербург: 283 в работе, 196 сдано, <span class="bad">3 требуют внимания</span>.</div>
         </div></div>
-        <div class="m u" data-ph="4"><div class="msg user">А по ответственному Сидорову или по Садовой?</div></div>
+        <div class="m u" data-ph="4"><div class="msg user">А дай справку по ответственному Сидорову или по Садовой</div></div>
         <div class="m a" data-ph="5-5"><div class="msg agent typing"><i></i><i></i><i></i></div></div>
         <div class="m a" data-ph="6"><div class="msg agent">Распознал фильтры: <b>ответственный = Сидоров А. В.</b>, <b>улица = Садовая</b>.
-Нашёл 2 просроченных проекта:
-— ДО №9055/081 (ул. Садовая, 34) — <span class="bad">+9 дн.</span>
-— ДО №9055/019 (РП Сидоров А. В.) — <span class="bad">+4 дн.</span></div></div>
+Найдено 2 проекта:
+— ДО №9055/081 (ул. Садовая, 34) — СМР, <span class="bad">просрочен +9 дн.</span>
+— ДО №9055/019 (РП Сидоров А. В.) — приёмка ИД, <span class="ok">в срок · 92%</span></div></div>
       </div>
     </div>
     <div class="card rp-side from-r" style="--i:3">
-      <h3>Как агент находит проекты</h3>
+      <h3>Как агент собирает справку</h3>
       <span class="sec">1. Разбор произвольного запроса</span>
       <div class="rrow" data-ph="1"><svg class="ico"><use href="#i-chat"/></svg><div><b>свободная форма</b>«Питер» → нормализация в <code>Санкт-Петербург</code></div></div>
       <div class="rrow" data-ph="3"><svg class="ico"><use href="#i-spark"/></svg><div><b>распознавание типа данных</b>сам определяет сущность: <code>город</code> (а также ТБ, улицу, номер ДО, ФИО)</div></div>
-      <div class="rrow c" data-ph="3"><svg class="ico"><use href="#i-db"/></svg><div><b>поиск по большой базе</b>отбирает все просроченные проекты из тысяч объектов</div></div>
+      <div class="rrow c" data-ph="3"><svg class="ico"><use href="#i-db"/></svg><div><b>поиск по большой базе</b>отбирает проекты из тысяч объектов и собирает сводную справку</div></div>
       <span class="sec" data-ph="4" style="transform:none">2. Уточнение любыми реквизитами</span>
       <div class="rrow c" data-ph="5"><svg class="ico"><use href="#i-sliders"/></svg><div><b>несколько сущностей сразу</b>выделяет <code>ответственного</code> и <code>улицу</code> из одной фразы</div></div>
-      <div class="rrow v" data-ph="6"><svg class="ico"><use href="#i-search"/></svg><div><b>мгновенный статус</b>список просроченных проектов и отклонение в днях без ручных фильтров</div></div>
+      <div class="rrow v" data-ph="6"><svg class="ico"><use href="#i-search"/></svg><div><b>готовая справка по проектам</b>этапы, сроки, прогресс и отклонения без ручных фильтров</div></div>
     </div>
   </div>
-  <div class="notes">Кейс 2: быстрый поиск просроченных проектов по произвольному запросу пользователя. Сотрудник пишет в свободной форме — например, «Что там по Питеру?» — агент сам распознаёт, что речь идёт о городе Санкт-Петербург, обращается к большой базе проектов и сразу возвращает список просроченных объектов с этапами и отклонением в днях. Точно так же агент понимает улицу, ТБ, номер отделения или ФИО ответственного.</div>
+  <div class="notes">Кейс 2: справка по проектам по произвольному запросу пользователя. Сотрудник пишет в свободной форме — например, «Что там по Питеру?» — агент сам распознаёт, что речь идёт о городе Санкт-Петербург, обращается к большой базе проектов и сразу возвращает справку по проектам: общее количество, этапы, сроки и проблемные объекты. Точно так же агент понимает улицу, ТБ, номер отделения или ФИО ответственного.</div>
 </section>
 
 <!-- ═════════════════════ СЛАЙД 5: СЦЕНАРИЙ 1 — ФОТО/ВИДЕО ОБСЛЕДОВАНИЕ ═════════════════════ -->
@@ -1509,135 +1505,74 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
   <div class="notes">Сценарий 5: кросс-проверка исполнительной документации и визуальных материалов с объекта. Агент сопоставляет каждую строку КС-2 с фото и видеообходом (проверяя дату и геометку), автоматически выявляет недомонтаж и дефекты качества и готовит решение для цифровой приёмки: что можно принять сразу, а по каким пунктам сформировать дефектную ведомость и удержание.</div>
 </section>
 
-<!-- ═════════════════════ СЛАЙД 10: СЦЕНАРИЙ 6 — КРАТКОЕ РЕЗЮМЕ НА СОГЛАСОВАНИИ ═════════════════════ -->
-<section class="slide" data-title="6. Краткое резюме по документам на согласовании" data-section="4" data-phases="6" data-phase-ms="1600" data-hold="4800">
+<!-- ═════════════════════ СЛАЙД 11: СЦЕНАРИЙ 6 — АНАЛИЗ СТАТУСОВ (AI-ОЦЕНКА + РЕКОМЕНДАЦИИ) ═════════════════════ -->
+<section class="slide" data-title="6. Анализ статусов по проектам (AI-оценка и рекомендации)" data-section="4" data-phases="6" data-phase-ms="1650" data-hold="4800">
   <div class="hdr">
     <div class="row between center">
-      <span class="pill rise"><span class="dot"></span><b>04</b> Согласование и статусы</span>
-      <span class="chip a rise" style="--i:1"><svg class="ico"><use href="#i-file"/></svg>Документы · Согласование</span>
+      <span class="pill rise"><span class="dot"></span><b>04</b> Аналитика и статусы</span>
+      <span class="chip v rise" style="--i:1"><svg class="ico"><use href="#i-spark"/></svg>AI-оценка · Статусы и рекомендации</span>
     </div>
-    <h2 class="title rise" style="--i:1">6. Краткое резюме <em>на согласовании</em></h2>
-    <p class="lead rise" style="--i:2"><b>Цель:</b> дать согласующему лицу краткое инфо по пакету документов, чтобы сократить время на согласование и не пропустить ключевые риски.</p>
+    <h2 class="title rise" style="--i:1">6. Анализ статусов по проектам <em>(AI-оценка и рекомендации)</em></h2>
+    <p class="lead rise" style="--i:2"><b>Цель:</b> собрать статус и резюме по документам проекта, дать AI-оценку рисков и сформировать конкретные рекомендации, что делать с проектами.</p>
   </div>
-  <div class="content sc6">
-    <div class="card pack-card from-l" style="--i:3">
-      <div class="doc-hdr">
-        <h3>Пакет документов</h3>
-        <span class="chip sm a">6 файлов · 148 стр.</span>
-      </div>
-      <div class="pack-item" data-cur="1,4"><svg class="ico"><use href="#i-file"/></svg><span>Договор подряда №412</span><span class="pgs">42 стр.</span></div>
-      <div class="pack-item" data-cur="1,3"><svg class="ico"><use href="#i-file"/></svg><span>Доп. соглашение №2</span><span class="pgs">14 стр.</span></div>
-      <div class="pack-item" data-cur="2"><svg class="ico"><use href="#i-table"/></svg><span>Локальная смета (ред. 3)</span><span class="pgs">58 стр.</span></div>
-      <div class="pack-item" data-cur="2"><svg class="ico"><use href="#i-clock"/></svg><span>График производства работ</span><span class="pgs">12 стр.</span></div>
-      <div class="pack-item"><svg class="ico"><use href="#i-shield"/></svg><span>Выписка СРО подрядчика</span><span class="pgs">8 стр.</span></div>
-      <div class="pack-item" data-cur="3"><svg class="ico"><use href="#i-doc-ok"/></svg><span>Банковская гарантия</span><span class="pgs">14 стр.</span></div>
-      <div class="time-save">
-        <div>
-          <div class="faint" style="font-size:16px;text-transform:uppercase;letter-spacing:.06em;font-weight:700">Время на разбор пакета</div>
-          <div class="old">~45 минут ручного чтения</div>
-        </div>
-        <div class="new">2 мин</div>
-      </div>
-    </div>
-
-    <div class="card brief-card from-r" style="--i:3">
-      <div class="doc-hdr">
-        <h3>Карточка для согласующего</h3>
-        <span class="tag r" data-ph="3" style="transform:none">2 критических риска</span>
-      </div>
-      <div class="kpi-row" data-ph="2">
-        <div class="kpi-box"><small>Сумма договора</small><b>14,8 млн ₽</b><span>+12% к базовой смете</span></div>
-        <div class="kpi-box"><small>Срок сдачи</small><b>15.11.2026</b><span>сдвиг на +14 дней</span></div>
-        <div class="kpi-box"><small>Авансирование</small><b>50%</b><span>норма банка: до 30%</span></div>
-      </div>
-      <span class="sec" style="margin-top:0">Ключевые риски со ссылками на пункты</span>
-      <div class="risk-list">
-        <div class="risk-i" data-ph="3">
-          <div class="ib r sm"><svg class="ico"><use href="#i-alert"/></svg></div>
-          <div>
-            <b>Аванс увеличен с 30% до 50%</b> без соразмерного увеличения обеспечения.
-            <div><span class="cite">Доп. соглашение №2 · п. 4.3 (стр. 6)</span></div>
-          </div>
-        </div>
-        <div class="risk-i" data-ph="3">
-          <div class="ib r sm"><svg class="ico"><use href="#i-clock"/></svg></div>
-          <div>
-            <b>Банковская гарантия истекает 01.11.2026</b> — на 14 дней раньше нового срока сдачи работ.
-            <div><span class="cite">Банковская гарантия · разд. 2 (стр. 2)</span></div>
-          </div>
-        </div>
-        <div class="risk-i med" data-ph="4">
-          <div class="ib a sm"><svg class="ico"><use href="#i-file"/></svg></div>
-          <div>
-            <b>Пеня за просрочку снижена вдвое</b> — с 0,1% до 0,05% за каждый день.
-            <div><span class="cite">Договор подряда №412 · п. 8.2 (стр. 29)</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="brief-foot" data-ph="5">
-        <span class="muted" style="font-size:19px"><b style="color:var(--ink)">Рекомендация:</b> вернуть на доработку (продлить гарантию и снизить аванс)</span>
-        <div class="btnrow" style="margin-top:0">
-          <span class="cbtn r">Вернуть с замечаниями</span>
-          <span class="cbtn alt">Задать вопрос</span>
-          <span class="cbtn">Согласовать</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="notes">Сценарий 6: резюме пакета документов на согласовании. Вместо чтения 148 страниц согласующее лицо получает 1 экран: ключевые суммы, отклонения от нормы и перечень рисков с точными ссылками на документ, пункт и страницу. По любому пункту можно тут же задать уточняющий вопрос агенту.</div>
-</section>
-
-<!-- ═════════════════════ СЛАЙД 11: СЦЕНАРИЙ 7 — СБОР СТАТУСОВ ПО ПРОЕКТАМ ═════════════════════ -->
-<section class="slide" data-title="7. Сбор статусов по проектам" data-section="4" data-phases="6" data-phase-ms="1650" data-hold="4800">
-  <div class="hdr">
-    <div class="row between center">
-      <span class="pill rise"><span class="dot"></span><b>04</b> Согласование и статусы</span>
-      <span class="chip g rise" style="--i:1"><svg class="ico"><use href="#i-flag"/></svg>Диалог · Голос и текст</span>
-    </div>
-    <h2 class="title rise" style="--i:1">7. Сбор статусов <em>по проектам</em></h2>
-    <p class="lead rise" style="--i:2"><b>Цель:</b> собрать с ответственного по проекту детальный и понятный статус по проекту — с фактом, блокерами, прогнозом и следующими шагами.</p>
-  </div>
-  <div class="content sc7">
+  <div class="content sc67">
     <div class="card chatcard from-l" style="--i:3">
-      <div class="ch"><svg class="ico"><use href="#i-chat"/></svg>ИИ ассистент<span class="chip c"><svg class="ico"><use href="#i-mic"/></svg>интервью РП</span></div>
+      <div class="ch"><svg class="ico"><use href="#i-chat"/></svg>ИИ ассистент<span class="chip c"><svg class="ico"><use href="#i-mic"/></svg>статус + документы</span></div>
       <div class="chat stack">
-        <div class="m a" data-ph="1"><div class="msg agent">Иван, обновляем статус по проекту «Кровля, ул. Ленина 5» (план сдачи 12.09). Что сделано за неделю и есть ли риски по сроку?</div></div>
-        <div class="m u" data-ph="2"><div class="msg user rich"><div class="attach-row"><span class="att-chip"><svg class="ico"><use href="#i-mic"/></svg>0:19 · голос</span></div>Основную кровлю закрыли процентов на 85, остался парапет. Но подрядчик задержал металл на 5 дней — раньше 18 сентября не сдадим.</div></div>
+        <div class="m a" data-ph="1"><div class="msg agent">Иван, обновляем статус по проекту «Кровля, ул. Ленина 5» (план 12.09). Что сделано и есть ли риски?</div></div>
+        <div class="m u" data-ph="2"><div class="msg user rich"><div class="attach-row"><span class="att-chip"><svg class="ico"><use href="#i-mic"/></svg>0:24 · голос</span><span class="att-chip"><svg class="ico"><use href="#i-file"/></svg>Доп. согл. №2.pdf</span></div>Основную кровлю закрыли на 85%, остался парапет. Подрядчик задержал металл на 5 дней — сдадим 18.09. Плюс просит аванс 50% по допсоглашению.</div></div>
         <div class="m a" data-ph="3-3"><div class="msg agent typing"><i></i><i></i><i></i></div></div>
-        <div class="m a" data-ph="4"><div class="msg agent">Фиксирую сдвиг прогноза на 18.09 (+6 дн.). Два уточнения: подрядчик подтвердил дату отгрузки металла и нужна ли эскалация на руководителя?</div></div>
-        <div class="m u" data-ph="5"><div class="msg user">Отгрузку подтвердили на завтра утром. Эскалация не нужна, завтра в 12 проверю поставку сам.</div></div>
-        <div class="m a" data-ph="6"><div class="msg agent">Спасибо! Детальный статус сохранён в карточку проекта и сводку руководству. Напомню завтра в 13:00 проверить факт поставки.</div></div>
+        <div class="m a" data-ph="4"><div class="msg agent">Проанализировал статус, график и пакет документов:
+— <b>AI-оценка проекта: 58 / 100</b> (высокий риск срыва)
+— Ключевые риски: сдвиг срока (+6 дн.), аванс 50% (норма до 30%) и гарантия истекает на 14 дней раньше сдачи
+— Сформировал 3 рекомендации, что делать дальше.</div></div>
+        <div class="m u" data-ph="5"><div class="msg user">Верни допсоглашение на правку и поставь контроль поставки металла на завтра</div></div>
+        <div class="m a" data-ph="6"><div class="msg agent">Готово! Замечания к допсоглашению отправлены, статус и AI-оценка обновлены в портфеле, контроль отгрузки назначен на завтра в 12:00.</div></div>
       </div>
     </div>
 
-    <div class="card status-card from-r" style="--i:3">
-      <div class="st-top">
+    <div class="card eval-card from-r" style="--i:3">
+      <div class="eval-top">
         <div>
-          <h3>Проект 1041 · Кровля</h3>
-          <div class="muted" style="font-size:18px;margin-top:2px">ул. Ленина 5 · Поволжский банк · РП Иванов И. И.</div>
+          <h3>Проект 1041 · Кровля, ул. Ленина 5</h3>
+          <div class="muted" style="font-size:18px;margin-top:2px">Поволжский банк · РП Иванов И. И. · Пакет: 6 док.</div>
         </div>
-        <span class="sw"><span class="chip sm" data-phs="0-1">сбор статуса…</span><span class="chip sm a" data-phs="2-">⚠ Риск сдвига</span></span>
+        <div class="score-pill" data-ph="3" style="transform:none">58 / 100 <small>AI-оценка</small></div>
       </div>
-      <div class="st-field" data-ph="2">
-        <small>Фактическая готовность</small>
-        <div class="st-prog"><div class="bar"><i data-phs="2-"></i></div><b>85%</b></div>
-        <div class="val">Основной контур кровли закрыт; в работе устройство парапета.</div>
+
+      <div class="kpi-row" data-ph="3">
+        <div class="kpi-box"><small>Готовность СМР</small><b>85%</b><span style="color:var(--green-ink)">контур закрыт</span></div>
+        <div class="kpi-box"><small>Прогноз срока</small><b>18.09</b><span style="color:var(--red-ink)">сдвиг +6 дн.</span></div>
+        <div class="kpi-box"><small>Риски в пакете</small><b>2 риска</b><span>аванс 50% · гарантия</span></div>
       </div>
-      <div class="st-field hl-a" data-ph="2">
-        <small>Прогноз срока и отклонение</small>
-        <div class="val">План: 12.09.2026 → Прогноз: <b class="bad">18.09.2026 (+6 дн.)</b></div>
+
+      <span class="sec" style="margin-top:0" data-ph="4">Рекомендации AI: что делать с проектом</span>
+      <div class="rec-list">
+        <div class="rec-i hi" data-ph="4">
+          <div class="ib r sm"><svg class="ico"><use href="#i-alert"/></svg></div>
+          <div><b>1. Отклонить допсоглашение №2 (п. 4.3)</b>Вернуть подрядчику: снизить аванс с 50% до 30% и продлить банковскую гарантию до 15.11.</div>
+          <span class="tag r">срочно</span>
+        </div>
+        <div class="rec-i med" data-ph="4">
+          <div class="ib a sm"><svg class="ico"><use href="#i-clock"/></svg></div>
+          <div><b>2. Проверить отгрузку металла завтра в 12:00</b>При повторном срыве переключить закупку парапета на резервного поставщика.</div>
+          <span class="tag a">контроль</span>
+        </div>
+        <div class="rec-i ok" data-ph="5">
+          <div class="ib sm"><svg class="ico"><use href="#i-flag"/></svg></div>
+          <div><b>3. Усиленный трекинг без эскалации</b>Вести ежедневный чек; при риске сдвига более 7 дней автоматически эскалировать на руководителя ТБ.</div>
+          <span class="tag g">план</span>
+        </div>
       </div>
-      <div class="st-field" data-ph="2">
-        <small>Причина / блокер</small>
-        <div class="val">Задержка поставки металла на парапет на 5 дней со стороны подрядчика.</div>
-      </div>
-      <div class="st-field hl-g" data-ph="5">
-        <small>Следующий шаг и эскалация</small>
-        <div class="val">Отгрузка подтверждена на завтра; контроль РП в 12:00. <b>Эскалация не требуется</b> (авто-чек в 13:00).</div>
+
+      <div class="btnrow" data-ph="6" style="margin-top:auto">
+        <span class="cbtn cur"><svg class="ico"><use href="#i-check"/></svg>Применить рекомендации</span>
+        <span class="cbtn r">Вернуть допсоглашение</span>
+        <span class="cbtn alt">В сводку портфеля</span>
       </div>
     </div>
   </div>
-  <div class="notes">Сценарий 7: сбор статусов по проектам. Вместо формальных отписок «в работе» агент сам проводит короткий голосовой или текстовый опрос ответственного, прицельно доуточняет недостающие детали (дату поставки, потребность в эскалации) и складывает ответ в единую структурированную карточку статуса для отчётности.</div>
+  <div class="notes">Объединённый сценарий 6: анализ статусов по проектам (AI-оценка проекта) и рекомендации, что делать с проектами. Агент объединяет диалоговый сбор статуса у ответственного и резюме по документам на согласовании: рассчитывает интегральную AI-оценку здоровья проекта, подсвечивает риски по срокам и условиям договора и предлагает конкретные действия для руководителя и согласующего.</div>
 </section>
 
   </main>
@@ -1645,7 +1580,7 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
 
 <nav class="nav" aria-label="Навигация по презентации">
   <button id="btn-prev" type="button" aria-label="Назад" title="Назад (←)">←</button>
-  <span class="count"><b id="cur">1</b> / <span id="tot">12</span></span>
+  <span class="count"><b id="cur">1</b> / <span id="tot">11</span></span>
   <button id="btn-next" type="button" aria-label="Вперёд" title="Вперёд (→)">→</button>
   <span class="sep"></span>
   <span class="secname" id="secname"></span>
@@ -1672,7 +1607,7 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
   const forced = params.has('p') ? Math.max(0, parseInt(params.get('p'), 10) || 0) : null;
   const frozen = reduced || revealAll || forced !== null;
   const mobile = root.classList.contains('mob');
-  const SECTIONS = ['Введение', 'Уже реализовано', 'Обследование и совещания', 'Документы и приёмка', 'Согласование и статусы'];
+  const SECTIONS = ['Введение', 'Уже реализовано', 'Обследование и совещания', 'Документы и приёмка', 'Аналитика и статусы'];
 
   const stage = $('#stage');
   const slides = $$('.slide');
@@ -1736,6 +1671,14 @@ body.measuring *, body.measuring *::before, body.measuring *::after { transition
     });
     m.phs.forEach((it) => it.e.classList.toggle('on', hit(it.r, p)));
     m.cur.forEach((it) => it.e.classList.toggle('cur', it.set.has(p)));
+    if (!mobile) {
+      $$('.chat', m.el).forEach((c) => {
+        if (p === 0) { c.scrollTop = 0; return; }
+        const scrollDown = () => { c.scrollTop = c.scrollHeight; };
+        requestAnimationFrame(scrollDown);
+        setTimeout(scrollDown, 420);
+      });
+    }
   };
   const setPhase = (p) => { phase = p; applyPhase(model[cur], p); };
   const clearTimer = () => { clearTimeout(timer); timer = null; };
